@@ -28,6 +28,11 @@ jobs:
           ls -l frames
           test "$(ls frames | wc -l)" -eq 4
 
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
       - name: Smoke encode
         run: |
           ffmpeg -y -hide_banner -loglevel error -framerate 30 -start_number 0 \
